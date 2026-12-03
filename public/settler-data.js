@@ -24,7 +24,6 @@
   // For partner introductions (bank, insurance), we route via our contact page
   // so we can manage the relationship and track referrals manually for now.
   const AFFILIATES = {
-    wise: { label: "Open a Wise account", url: "https://wise.com/invite/bordersx" },
     revolut: { label: "Open a Revolut account", url: "https://www.revolut.com/en-BE/referral/?referral-code=kurranswb%21NOV2-26-AR-SAV-H2" },
     sim: { label: "Get an eSIM for arrival", url: "https://www.airalo.com/" },
     spotahome: { label: "Browse rentals on Spotahome", url: "https://www.spotahome.com/" },
@@ -138,7 +137,7 @@
           title: "Open your bank accounts",
           body: (c) =>
             `Use a multi-currency account to move money at close to the mid-market rate, and open a Portuguese account once you have your NIF${c.eu ? "." : " — the visa application requires one."} For the Portuguese account we recommend ActivoBank: digital-first, low fees, and straightforward to open as a new resident.`,
-          links: ["activobank", "millenniumbcp", "wise", "revolut"],
+          links: ["activobank", "millenniumbcp", "revolut"],
           tips: [
             {
               when: (c) => c.american,
@@ -350,7 +349,7 @@
           days: -30,
           title: "Set up a way to move money",
           body: "A UAE bank account needs an Emirates ID, which takes a few weeks. Use a multi-currency account to cover deposits and rent until then.",
-          links: ["wise", "revolut"],
+          links: ["revolut"],
         },
         arrivalSim("ae", "du or e&"),
         {
@@ -388,7 +387,6 @@
           days: 45,
           title: "Open a UAE bank account",
           body: "Apply with your Emirates ID, tenancy contract and proof of income at a bank such as Emirates NBD, Mashreq or ADCB.",
-          links: ["wise"],
         },
         {
           id: "ae-licence",
@@ -468,7 +466,7 @@
           days: -30,
           title: "Set up a way to move money",
           body: "Opening a Maltese bank account can take weeks because of strict checks, so have a multi-currency account ready to cover the gap.",
-          links: ["wise", "revolut"],
+          links: ["revolut"],
         },
         {
           id: "mt-health",
@@ -506,7 +504,6 @@
           days: 30,
           title: "Apply for a Maltese bank account",
           body: "Banks such as Bank of Valletta, HSBC Malta or APS expect proof of address and source of funds. Expect it to take a few weeks.",
-          links: ["wise"],
         },
         {
           id: "mt-family",
@@ -591,7 +588,7 @@
           days: -21,
           title: "Set up a way to move money",
           body: "Use a multi-currency account to move funds in at a good rate, then hold GEL and USD locally.",
-          links: ["wise", "revolut"],
+          links: ["revolut"],
         },
         {
           id: "ge-insurance",
@@ -605,7 +602,6 @@
           days: 7,
           title: "Open a Georgian bank account",
           body: "TBC Bank and Bank of Georgia can often open an account the same day with just your passport.",
-          links: ["wise"],
         },
         {
           id: "ge-utilities",
