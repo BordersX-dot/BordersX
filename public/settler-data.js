@@ -25,7 +25,7 @@
   // so we can manage the relationship and track referrals manually for now.
   const AFFILIATES = {
     wise: { label: "Open a Wise account", url: "https://wise.com/invite/bordersx" },
-    revolut: { label: "Open a Revolut account", url: "https://www.revolut.com/" },
+    revolut: { label: "Open a Revolut account", url: "https://www.revolut.com/en-BE/referral/?referral-code=kurranswb%21NOV2-26-AR-SAV-H2" },
     sim: { label: "Get an eSIM for arrival", url: "https://www.airalo.com/" },
     spotahome: { label: "Browse rentals on Spotahome", url: "https://www.spotahome.com/" },
     taxAdvisor: { label: "Get matched with a tax adviser", url: CALENDLY },
