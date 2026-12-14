@@ -1453,3 +1453,16 @@ body { overflow-x: hidden; }
 .home-headline { font-weight: 400; letter-spacing: -0.05em; }
 .home-tagline { font-weight: 300; }
 .how-title, .hp-title { font-weight: 600; }
+
+/* Brand presence */
+.topbar-inner { height: 76px; }
+.logo { font-size: 1.6rem; gap: 12px; }
+.logo-mark { width: 38px; height: 38px; border-radius: 10px; font-size: 1.15rem; }
+.hero-brand { display: flex; align-items: center; gap: 14px; font-family: var(--font-head); font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; margin-bottom: 26px; }
+.hero-brand .logo-mark { width: 48px; height: 48px; border-radius: 13px; font-size: 1.5rem; }
+.hero-brand .logo-text strong { color: #9FB2FF; }
+@media (max-width: 600px) {
+  .topbar-inner { height: 64px; }
+  .logo { font-size: 1.35rem; }
+  .hero-brand { font-size: 1.6rem; }
+}
