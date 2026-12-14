@@ -329,7 +329,10 @@
   });
 
   document.getElementById("btn-settler-mode").addEventListener("click", () => {
-    window.Settler.start();
+    window.Settler.start({ stage: "approved" });
+  });
+  document.getElementById("btn-prepare-mode").addEventListener("click", () => {
+    window.Settler.start({ stage: "prepare" });
   });
   document.getElementById("btn-start-2").addEventListener("click", () => {
     window.location.href = "/?quiz=1";

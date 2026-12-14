@@ -1471,3 +1471,8 @@ body { overflow-x: hidden; }
 .logo-mark { letter-spacing: -0.04em; }
 .topbar .logo-mark { font-size: 1rem; }
 .hero-brand .logo-mark { font-size: 1.3rem; }
+
+/* Three paths: qualify, prepare, settle */
+.home-paths { grid-template-columns: repeat(3, 1fr); }
+.mode-prepare { --mode-accent: #2FB36B; }
+@media (max-width: 860px) { .home-paths { grid-template-columns: 1fr; } }

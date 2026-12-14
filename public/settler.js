@@ -248,7 +248,9 @@
         const due = document.createElement("span");
         due.className = "settler-due";
         const date = deadlineDate(saved.moveDate, step.days);
-        due.textContent = date
+        due.textContent = ctx?.stage === "arrived" && step.days < 0
+          ? "Do this now"
+          : date
           ? `${formatDeadline(step.days)} · ${date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}`
           : formatDeadline(step.days);
         if (date && date < today) due.classList.add("is-overdue");
@@ -627,9 +629,13 @@
 
   // Entry to the Settler flow (homepage card or /settler): the profile form
   // always shows first, prefilled for a returning visitor.
-  function start() {
+  function start(opts = {}) {
     const profile = loadProfile();
     if (profile) fillProfileForm(profile);
+    if (opts.stage) {
+      const stageInput = profileForm.querySelector(`input[name=profileStage][value="${opts.stage}"]`);
+      if (stageInput) stageInput.checked = true;
+    }
     window.BordersX.showScreen("profile");
   }
 
