@@ -1466,3 +1466,8 @@ body { overflow-x: hidden; }
   .logo { font-size: 1.35rem; }
   .hero-brand { font-size: 1.6rem; }
 }
+
+/* Two-letter "Bx" mark */
+.logo-mark { letter-spacing: -0.04em; }
+.topbar .logo-mark { font-size: 1rem; }
+.hero-brand .logo-mark { font-size: 1.3rem; }
