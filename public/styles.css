@@ -29,8 +29,8 @@
   --radius:           10px;
   --radius-sm:        7px;
   --shadow:           0 1px 2px rgba(0,0,0,0.06), 0 8px 24px -8px rgba(0,0,0,0.12);
-  --font-head:        "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body:        "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head:        "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:        "Hanken Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* ── Reset ─────────────────────────────────────────────────────────────────── */
@@ -1448,3 +1448,8 @@ body { overflow-x: hidden; }
   .how-row { margin-top: 140px; }
   .topbar .tagline { display: none; }
 }
+
+/* Typography: softer, lighter grotesque */
+.home-headline { font-weight: 400; letter-spacing: -0.05em; }
+.home-tagline { font-weight: 300; }
+.how-title, .hp-title { font-weight: 600; }
