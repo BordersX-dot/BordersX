@@ -337,8 +337,14 @@
   document.getElementById("btn-start-2").addEventListener("click", () => {
     window.location.href = "/?quiz=1";
   });
-  document.getElementById("btn-settler-mode-hero").addEventListener("click", () => {
-    window.Settler.start();
+  document.getElementById("hs-qualify").addEventListener("click", () => {
+    window.location.href = "/?quiz=1";
+  });
+  document.getElementById("hs-prepare").addEventListener("click", () => {
+    window.Settler.start({ stage: "prepare" });
+  });
+  document.getElementById("hs-settle").addEventListener("click", () => {
+    window.Settler.start({ stage: "approved" });
   });
   document.getElementById("btn-picker-back").addEventListener("click", () => {
     showScreen("intro");
