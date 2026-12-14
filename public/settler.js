@@ -186,8 +186,8 @@
   function stageAllows(step) {
     const stage = ctx?.stage || "prepare";
     if (stage === "prepare") return countryHasPre ? !!step.pre : true;
-    if (stage === "approved") return !step.pre;
-    if (stage === "arrived") return !step.pre && !step.trip;
+    if (stage === "approved") return !step.pre || !!step.keep;
+    if (stage === "arrived") return (!step.pre || !!step.keep) && !step.trip;
     return true;
   }
 

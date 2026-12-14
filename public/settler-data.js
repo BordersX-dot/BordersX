@@ -159,6 +159,8 @@
         },
         {
           id: "pt-tax",
+          pre: true,
+          keep: true, // also stays on the Settle list
           days: -60,
           title: "Book cross-border tax advice",
           body: "Confirm whether your income qualifies for NHR2 (IFICI) and plan the timing of your exit from your home tax system before you become Portuguese tax resident.",
@@ -166,6 +168,8 @@
         },
         {
           id: "pt-aima",
+          pre: true,
+          keep: true, // also stays on the Settle list
           days: -60,
           when: (c) => !c.eu,
           title: "Start the AIMA appointment process now",
