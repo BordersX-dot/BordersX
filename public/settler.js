@@ -122,6 +122,7 @@
       family: profile.dependants !== "Just me",
       passive: PASSIVE_INCOME_TYPES.includes(profile.incomeType),
       entrepreneur: profile.incomeType === "Business owner / equity holder" || profile.incomeType === "Self-employed / freelance",
+      stage: "prepare",
     };
 
     const options = [];
@@ -172,10 +173,25 @@
     return date;
   }
 
+  // What to show depends on where the person is: steps needed to get the visa
+  // disappear once they have it, and pre-departure logistics once they are there.
+  const STAGE_LABELS = {
+    prepare: "Preparing your application",
+    approved: "Visa approved",
+    arrived: "Already in Portugal",
+  };
+  function stageAllows(step) {
+    const stage = ctx?.stage || "prepare";
+    if (stage === "approved") return !step.pre;
+    if (stage === "arrived") return !step.pre && !step.trip;
+    return true;
+  }
+
   function open(key, { basis, from }) {
     const country = COUNTRIES[key];
     const steps = country.steps
       .filter((s) => !s.when || s.when(ctx))
+      .filter((s) => stageAllows(s))
       .map((s) => ({ ...s, title: resolve(s.title), body: resolve(s.body) }))
       .sort((a, b) => a.days - b.days);
     if (current?.key !== key) resetSaveCard();
@@ -513,6 +529,7 @@
       nationality: choice === "Other" ? nationalityOther.value.trim() : choice,
       destination: data.get("profileDestination"),
       visaType: data.get("profileVisa"),
+      stage: data.get("profileStage") || "prepare",
       email: profileEmail.value.trim(),
     };
   }
@@ -527,12 +544,13 @@
       // EU nationals register residency directly — passive is irrelevant
       passive: isEu ? false : profile.visaType === "D7",
       entrepreneur: !isEu && profile.visaType === "D2",
+      stage: profile.stage || "prepare",
     };
     document.getElementById("save-email").value = profile.email;
     const basisLabel = isEu
       ? "EU citizen · Residency registration"
       : `${profile.nationality} passport · ${VISA_LABELS[profile.visaType]}`;
-    open(profile.destination, { basis: basisLabel, from: "profile" });
+    open(profile.destination, { basis: `${basisLabel} · ${STAGE_LABELS[ctx.stage] || STAGE_LABELS.prepare}`, from: "profile" });
   }
 
   function fillProfileForm(profile) {
@@ -548,6 +566,8 @@
       const visa = profileForm.querySelector(`input[name=profileVisa][value="${profile.visaType}"]`);
       if (visa) visa.checked = true;
     }
+    const stageInput = profileForm.querySelector(`input[name=profileStage][value="${profile.stage || "prepare"}"]`);
+    if (stageInput) stageInput.checked = true;
     profileEmail.value = profile.email || "";
     profileSubmit.disabled = false;
   }
@@ -575,7 +595,7 @@
     const previous = loadProfile();
     const profile = { ...profileValues(), savedAt: new Date().toISOString() };
     const unchanged = previous
-      && ["nationality", "destination", "visaType", "email"].every((k) => previous[k] === profile[k]);
+      && ["nationality", "destination", "visaType", "stage", "email"].every((k) => previous[k] === profile[k]);
     if (unchanged) {
       openFromProfile(previous);
       return;
@@ -594,6 +614,7 @@
         nationality: profile.nationality,
         country: profile.destination,
         visaType: profile.visaType,
+        stage: profile.stage || "prepare",
         savedAt: profile.savedAt,
       }),
     }).catch(() => {});

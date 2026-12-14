@@ -7,6 +7,9 @@
 //          ≤90 First 90 Days, otherwise First Year
 //   title  / body  string, or (ctx) => string for personalised wording
 //   when   optional (ctx) => boolean — step only shown when true
+//   pre    true = needed to get the visa (NIF, bank, insurance, apostilles, lease).
+//          Hidden once someone already has their visa.
+//   trip   true = pre-departure logistics, hidden for people already in the country
 //   links  optional affiliate keys from AFFILIATES below
 //   tips   optional [{ text, when? }] callouts under the description;
 //          "when" works like the step-level one (e.g. c => c.american)
@@ -71,6 +74,7 @@
 
   const arrivalSim = (prefix, carriers) => ({
     id: `${prefix}-sim`,
+    trip: true,
     days: -3,
     title: "Sort your phone for arrival day",
     body: `An eSIM gets you data the moment you land — you'll need a working number for bank and government SMS codes. Switch to a local contract (${carriers}) once you have your documents.`,
@@ -85,6 +89,7 @@
       steps: [
         {
           id: "pt-visa-docs",
+          pre: true,
           days: -120,
           when: (c) => !c.eu,
           title: (c) => c.passive ? "Gather your D7 visa documents" : c.entrepreneur ? "Gather your D2 visa documents" : "Gather your D8 visa documents",
@@ -107,6 +112,7 @@
         },
         {
           id: "pt-visa",
+          pre: true,
           days: -90,
           when: (c) => !c.eu,
           title: (c) => c.passive ? "Apply for your D7 (passive income) visa" : c.entrepreneur ? "Apply for your D2 (entrepreneur) visa" : "Apply for your D8 (digital nomad) visa",
@@ -126,6 +132,7 @@
         },
         {
           id: "pt-nif",
+          pre: true,
           days: -150,
           title: "Get your NIF (tax number)",
           body: "You need a NIF before you can open a bank account, sign a lease or set up utilities. You can get one before arrival through a fiscal representative or an online NIF service — we can help arrange this remotely.",
@@ -133,6 +140,7 @@
         },
         {
           id: "pt-bank",
+          pre: true,
           days: -135,
           title: "Open your bank accounts",
           body: (c) =>
@@ -165,6 +173,7 @@
         },
         {
           id: "pt-home",
+          pre: true,
           days: -110,
           title: "Secure your accommodation",
           body: (c) =>
@@ -173,6 +182,7 @@
         },
         {
           id: "pt-rent",
+          pre: true,
           days: -100,
           title: "Find your long-term rental",
           body: "Once you've chosen an area, search for a 12-month lease. Lisbon, Porto and the Algarve are the main expat hubs — each has a different price point and pace. Budget €800–1,500/month for a one-bed in Lisbon, less in Porto or inland. Ask for an Alojamento Local (AL) licence number if taking a furnished flat, and confirm utilities are not included in the rent before signing.",
@@ -200,6 +210,7 @@
         homeExit("pt"),
         {
           id: "pt-health-cover",
+          pre: true,
           days: -120,
           title: "Arrange health cover",
           body: (c) =>
@@ -216,6 +227,7 @@
         },
         {
           id: "pt-docs",
+          pre: true,
           days: -100,
           title: "Get your criminal record certificate (apostilled)",
           body: (c) =>
