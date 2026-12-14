@@ -33,9 +33,9 @@
     <section class="report" id="screen-profile" data-screen hidden>
       <button type="button" class="back-link" id="btn-profile-back">← Back</button>
       <header class="report-header">
-        <div class="eyebrow eyebrow-gold">Settler</div>
-        <h1 class="report-title">Tell us about your move</h1>
-        <p class="lede">We’ll open your personalised Portugal checklist and email you when a rule change affects it.</p>
+        <div class="eyebrow eyebrow-gold" id="profile-eyebrow">Settle</div>
+        <h1 class="report-title" id="profile-title">Tell us about your move</h1>
+        <p class="lede" id="profile-lede">We’ll open your personalised Portugal checklist and email you when a rule change affects it.</p>
       </header>
 
       <form id="profile-form">
@@ -66,10 +66,10 @@
             <label class="pill"><input type="radio" name="profileVisa" value="D2"><span>D2 · Entrepreneur</span></label>
           </div>
         </fieldset>
-        <fieldset class="picker-group">
-          <legend>Where are you in the process?</legend>
+        <fieldset class="picker-group" id="profile-stage-group">
+          <legend id="profile-stage-legend">Where are you now?</legend>
           <div class="pill-row">
-            <label class="pill"><input type="radio" name="profileStage" value="prepare" checked><span>Preparing my application</span></label>
+            <label class="pill" id="stage-pill-prepare"><input type="radio" name="profileStage" value="prepare" checked><span>Preparing my application</span></label>
             <label class="pill"><input type="radio" name="profileStage" value="approved"><span>I have my visa</span></label>
             <label class="pill"><input type="radio" name="profileStage" value="arrived"><span>Already in Portugal</span></label>
           </div>
@@ -536,7 +536,7 @@
       <button type="button" class="back-link" id="btn-settler-back">← Back to your results</button>
 
       <header class="report-header">
-        <div class="eyebrow">Settler checklist</div>
+        <div class="eyebrow" id="settler-eyebrow">Settler checklist</div>
         <h1 class="report-title" id="settler-title"></h1>
         <p class="settler-basis" id="settler-basis"></p>
         <label class="settler-move-date">

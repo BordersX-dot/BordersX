@@ -180,15 +180,66 @@
     approved: "Visa approved",
     arrived: "Already in Portugal",
   };
+  // Prepare = only what is needed to win the visa. Settle = everything after.
+  // A country with no pre-visa steps flagged keeps the full list in Prepare.
+  let countryHasPre = false;
   function stageAllows(step) {
     const stage = ctx?.stage || "prepare";
+    if (stage === "prepare") return countryHasPre ? !!step.pre : true;
     if (stage === "approved") return !step.pre;
     if (stage === "arrived") return !step.pre && !step.trip;
     return true;
   }
 
+  // Prepare and Settle are two different pages: own wording, own phases.
+  const MODE_COPY = {
+    prepare: {
+      eyebrow: "Prepare",
+      title: "Get your application ready",
+      lede: "Answer a few questions and we'll build your application checklist: NIF, bank account, insurance, apostilles and a lease, in the right order.",
+      button: "Open my application checklist →",
+      checklistEyebrow: "Prepare · Application checklist",
+      checklistTitle: (c) => `Your ${c} visa application`,
+    },
+    settle: {
+      eyebrow: "Settle",
+      title: "Settle in after your visa",
+      lede: "Tell us where you are and we'll open your checklist for the first 30 days, 90 days and year: AIMA, housing, healthcare and tax.",
+      button: "Open my settling-in checklist →",
+      checklistEyebrow: "Settle · After your visa",
+      checklistTitle: (c) => `Settling in ${c}`,
+    },
+  };
+  const PREPARE_PHASES = [
+    { key: "basics", name: "Set up the basics", test: (d) => d <= -130 },
+    { key: "docs", name: "Gather your documents and housing", test: (d) => d <= -100 },
+    { key: "apply", name: "Submit your application", test: () => true },
+  ];
+  const modeOf = (stage) => (stage === "prepare" ? "prepare" : "settle");
+  const activePhases = () => (ctx?.stage === "prepare" && countryHasPre ? PREPARE_PHASES : PHASES);
+
+  function applyProfileMode(mode) {
+    const copy = MODE_COPY[mode];
+    document.getElementById("profile-eyebrow").textContent = copy.eyebrow;
+    document.getElementById("profile-title").textContent = copy.title;
+    document.getElementById("profile-lede").textContent = copy.lede;
+    document.getElementById("btn-profile-submit").textContent = copy.button;
+    const group = document.getElementById("profile-stage-group");
+    const preparePill = document.getElementById("stage-pill-prepare");
+    // Prepare has no stage question; Settle asks "visa approved" vs "already here".
+    group.hidden = mode === "prepare";
+    preparePill.hidden = mode !== "prepare";
+    const checked = profileForm.querySelector("input[name=profileStage]:checked");
+    if (mode === "prepare") {
+      profileForm.querySelector("input[name=profileStage][value=prepare]").checked = true;
+    } else if (!checked || checked.value === "prepare") {
+      profileForm.querySelector("input[name=profileStage][value=approved]").checked = true;
+    }
+  }
+
   function open(key, { basis, from }) {
     const country = COUNTRIES[key];
+    countryHasPre = country.steps.some((s) => s.pre);
     const steps = country.steps
       .filter((s) => !s.when || s.when(ctx))
       .filter((s) => stageAllows(s))
@@ -198,7 +249,11 @@
     current = { key, steps };
     basisText = basis;
 
-    document.getElementById("settler-title").textContent = `Your move to ${country.name}`;
+    const copy = MODE_COPY[modeOf(ctx?.stage)];
+    document.getElementById("settler-eyebrow").textContent = copy.checklistEyebrow;
+    document.getElementById("settler-title").textContent = ctx?.stage === "prepare" && countryHasPre
+      ? copy.checklistTitle(country.name)
+      : MODE_COPY.settle.checklistTitle(country.name);
     document.getElementById("settler-basis").textContent = basis;
     returnTo = from;
     backLink.textContent = {
@@ -219,8 +274,9 @@
     today.setHours(0, 0, 0, 0);
     phasesEl.innerHTML = "";
 
-    PHASES.forEach((phase) => {
-      const steps = current.steps.filter((s) => PHASES.find((p) => p.test(s.days)) === phase);
+    const phases = activePhases();
+    phases.forEach((phase) => {
+      const steps = current.steps.filter((s) => phases.find((p) => p.test(s.days)) === phase);
       if (steps.length === 0) return;
 
       const section = document.createElement("section");
@@ -632,10 +688,11 @@
   function start(opts = {}) {
     const profile = loadProfile();
     if (profile) fillProfileForm(profile);
-    if (opts.stage) {
-      const stageInput = profileForm.querySelector(`input[name=profileStage][value="${opts.stage}"]`);
-      if (stageInput) stageInput.checked = true;
-    }
+    // The entry button decides the module; a bare /settler visit is Settle.
+    const stage = opts.stage || (profile && profile.stage) || "approved";
+    const stageInput = profileForm.querySelector(`input[name=profileStage][value="${stage}"]`);
+    if (stageInput) stageInput.checked = true;
+    applyProfileMode(modeOf(stage));
     window.BordersX.showScreen("profile");
   }
 
