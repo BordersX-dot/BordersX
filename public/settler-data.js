@@ -38,7 +38,7 @@
     rentals: { label: "Browse long-term rentals", url: "https://www.idealista.pt/en/arrendar-casas/" },
     buyProperty: { label: "Browse properties for sale", url: "https://www.idealista.pt/en/comprar-casas/" },
     acro: { label: "Order your ACRO police certificate", url: "https://www.acro.police.uk/s/acro-services/police-certificates" },
-    fbi: { label: "Request your FBI Identity History Summary", url: "https://www.edo.cjis.gov" },
+    fbi: { label: "Request your FBI Identity History Summary", url: "https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/identity-history-summary-checks/identity-history-summary-checks-faqs" },
     apostilleUK: { label: "Get the UK apostille (gov.uk)", url: "https://www.gov.uk/get-document-legalised" },
     apostilleUS: { label: "US apostille and authentication", url: "https://travel.state.gov/en/international-travel/living-abroad/criminal-records.html" },
     vfsUK: { label: "Book at VFS Global (UK)", url: "https://visa.vfsglobal.com/gbr/en/prt/" },
