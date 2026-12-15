@@ -260,11 +260,87 @@
       results: "← Back to your results",
       settlerPicker: "← Change country or answers",
       profile: "← Edit your profile",
+      intro: "← Back to home",
     }[from] || "← Back";
     moveDateInput.value = loadSaved(key).moveDate;
 
     render();
     window.BordersX.showScreen("settler");
+  }
+
+  // Plain text from the data file: "• " lines become real bullets, the rest paragraphs.
+  function renderBody(text) {
+    const wrap = document.createElement("div");
+    wrap.className = "settler-body";
+    let list = null;
+    String(text).split("\n").forEach((raw) => {
+      const line = raw.trim();
+      if (!line) { list = null; return; }
+      if (line.startsWith("•")) {
+        if (!list) { list = document.createElement("ul"); list.className = "settler-bullets"; wrap.appendChild(list); }
+        const li = document.createElement("li");
+        li.textContent = line.replace(/^•\s*/, "");
+        list.appendChild(li);
+      } else {
+        list = null;
+        const p = document.createElement("p");
+        p.textContent = line;
+        wrap.appendChild(p);
+      }
+    });
+    return wrap;
+  }
+
+  // Slot-alert waitlist for visa-centre appointments. Monitoring is not live
+  // yet, so this only records interest through the same webhook as signups.
+  function renderAlert(kind) {
+    const form = document.createElement("form");
+    form.className = "settler-alert";
+    const label = document.createElement("strong");
+    label.textContent = "Get an alert when visa appointment slots open";
+    const row = document.createElement("div");
+    row.className = "settler-alert-row";
+    const input = document.createElement("input");
+    input.type = "email";
+    input.required = true;
+    input.className = "text-input";
+    input.placeholder = "you@example.com";
+    input.setAttribute("aria-label", "Email address");
+    input.value = loadProfile()?.email || "";
+    const btn = document.createElement("button");
+    btn.type = "submit";
+    btn.className = "btn btn-gold";
+    btn.textContent = "Join the alert list";
+    row.append(input, btn);
+    const status = document.createElement("p");
+    status.className = "save-status";
+    status.setAttribute("role", "status");
+    form.append(label, row, status);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      try {
+        const res = await fetch(SAVE_HOOK_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            event: `${kind}_alert_request`,
+            email: input.value.trim(),
+            nationality: loadProfile()?.nationality || "",
+            visaType: loadProfile()?.visaType || "",
+            savedAt: new Date().toISOString(),
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        row.hidden = true;
+        status.classList.remove("is-error");
+        status.textContent = "You're on the list. We'll email you when slot alerts go live.";
+      } catch {
+        status.classList.add("is-error");
+        status.textContent = "Something went wrong. Try again.";
+        btn.disabled = false;
+      }
+    });
+    return form;
   }
 
   function render() {
@@ -312,15 +388,16 @@
         if (date && date < today) due.classList.add("is-overdue");
         top.append(title, due);
 
-        const body = document.createElement("p");
-        body.textContent = step.body;
+        const body = renderBody(step.body);
 
         const footer = document.createElement("div");
         footer.className = "settler-step-footer";
         const links = document.createElement("div");
         links.className = "settler-links";
-        (step.links || []).forEach((linkKey) => {
+        const linkKeys = typeof step.links === "function" ? step.links(ctx) : step.links || [];
+        linkKeys.forEach((linkKey) => {
           const aff = AFFILIATES[linkKey];
+          if (!aff) return;
           const a = document.createElement("a");
           a.className = "settler-link";
           a.href = aff.url;
@@ -347,7 +424,9 @@
           return tip;
         });
 
-        li.append(top, body, ...tips, footer);
+        li.append(top, body, ...tips);
+        if (step.alert) li.append(renderAlert(step.alert));
+        li.append(footer);
         list.appendChild(li);
       });
 
@@ -431,6 +510,43 @@
     if (first) openFromResults(first.dataset.key);
   });
 
+  const b64 = {
+    enc: (obj) => btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+    dec: (str) => JSON.parse(decodeURIComponent(escape(atob(str.replace(/-/g, "+").replace(/_/g, "/"))))),
+  };
+  function buildResumeUrl() {
+    const saved = loadSaved(current.key);
+    const payload = {
+      k: current.key,
+      c: { eu: !!ctx.eu, british: !!ctx.british, american: !!ctx.american, family: !!ctx.family, passive: !!ctx.passive, entrepreneur: !!ctx.entrepreneur, stage: ctx.stage || "prepare" },
+      d: saved.done,
+      m: saved.moveDate || "",
+    };
+    return `${location.origin}/settler?r=${b64.enc(payload)}`;
+  }
+  // Opens the checklist from an emailed link. Returns false when there is nothing valid to open.
+  function resumeFromUrl() {
+    const raw = new URLSearchParams(location.search).get("r");
+    if (!raw) return false;
+    try {
+      const p = b64.dec(raw);
+      if (!COUNTRIES[p.k]) return false;
+      const stage = ["prepare", "approved", "arrived"].includes(p.c?.stage) ? p.c.stage : "prepare";
+      ctx = {
+        eu: !!p.c.eu, british: !!p.c.british, american: !!p.c.american, family: !!p.c.family,
+        passive: !!p.c.passive, entrepreneur: !!p.c.entrepreneur, stage,
+      };
+      const ids = new Set(COUNTRIES[p.k].steps.map((x) => x.id));
+      const done = Array.isArray(p.d) ? p.d.filter((id) => ids.has(id)) : [];
+      const moveDate = /^\d{4}-\d{2}-\d{2}$/.test(p.m || "") ? p.m : "";
+      save(p.k, { done, moveDate });
+      open(p.k, { basis: `Restored from your saved link · ${STAGE_LABELS[stage]}`, from: "intro" });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   saveForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const submit = document.getElementById("save-submit");
@@ -448,6 +564,8 @@
           country: current.key,
           visaType: COUNTRIES[current.key].tagline,
           completedCount: current.steps.filter((s) => done.has(s.id)).length,
+          // Everything needed to rebuild this checklist, so the emailed link works on any device.
+          resumeUrl: buildResumeUrl(),
           savedAt: new Date().toISOString(),
         }),
       });
@@ -699,5 +817,5 @@
   renderPickerCountries();
   refreshResumeBanner();
 
-  window.Settler = { setup, refreshResumeBanner, start };
+  window.Settler = { setup, refreshResumeBanner, start, resumeFromUrl };
 })();

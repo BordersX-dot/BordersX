@@ -37,6 +37,13 @@
     nif: { label: "Book a NIF introduction call", url: CALENDLY, note: "We'll introduce you to a trusted NIF service — no need to be in Portugal." },
     rentals: { label: "Browse long-term rentals", url: "https://www.idealista.pt/en/arrendar-casas/" },
     buyProperty: { label: "Browse properties for sale", url: "https://www.idealista.pt/en/comprar-casas/" },
+    acro: { label: "Order your ACRO police certificate", url: "https://www.acro.police.uk/s/acro-services/police-certificates" },
+    fbi: { label: "Request your FBI Identity History Summary", url: "https://www.edo.cjis.gov" },
+    apostilleUK: { label: "Get the UK apostille (gov.uk)", url: "https://www.gov.uk/get-document-legalised" },
+    apostilleUS: { label: "US apostille and authentication", url: "https://travel.state.gov/en/international-travel/living-abroad/criminal-records.html" },
+    vfsUK: { label: "VFS Global Portugal (UK)", url: "https://www.vfsglobal.com/one-pager/portugal/uk/english/" },
+    vfsUS: { label: "VFS Global Portugal (USA)", url: "https://www.vfsglobal.com/one-pager/portugal/usa/english" },
+    consulates: { label: "Find your Portuguese consulate", url: "https://portaldascomunidades.mne.gov.pt/pt/rede-consular" },
     languageSchool: { label: "Start learning Portuguese", url: "https://www.portugueseonline.pt/" },
   };
 
@@ -95,20 +102,34 @@
           title: (c) => c.passive ? "Gather your D7 visa documents" : c.entrepreneur ? "Gather your D2 visa documents" : "Gather your D8 visa documents",
           body: (c) =>
             c.passive
-              ? "Start collecting these early — some take weeks to obtain:\n\n• Valid passport (6+ months remaining)\n• Proof of passive income: 3–6 months of bank statements showing pension, rental income or investment returns meeting the minimum threshold (currently €760/month for the main applicant, €380 per additional adult, €228 per child)\n• Portuguese bank account statement (must show a minimum balance — typically €9,120 for a single applicant)\n• Proof of accommodation: 12-month lease or property deed\n• Private health insurance valid in Portugal\n• Criminal record certificate (apostilled)\n• Birth certificate (apostilled) and marriage certificate if applicable\n• 2 recent passport photos\n• Completed visa application form"
+              ? "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Passive income: 3–6 months of statements (minimum €760/month, plus €380 per extra adult and €228 per child)\n• Portuguese bank statement (about €9,120 for one applicant)\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form"
               : c.entrepreneur
-              ? "Start collecting these early — some take weeks to obtain:\n\n• Valid passport (6+ months remaining)\n• Business plan (Portuguese or translated into Portuguese)\n• Proof of financial means: bank statements showing sufficient funds (minimum €5,000 recommended, more if hiring staff)\n• Portuguese bank account statement or proof of investment in a Portuguese company\n• Proof of accommodation: 12-month lease or property deed\n• Private health insurance valid in Portugal\n• Criminal record certificate (apostilled)\n• If incorporating a Lda: Articles of Association, proof of company registration\n• Birth certificate (apostilled) and marriage certificate if applicable\n• 2 recent passport photos\n• Completed visa application form"
-              : "Start collecting these early — some take weeks to obtain:\n\n• Valid passport (6+ months remaining)\n• Proof of remote employment or freelance income from non-Portuguese sources: employment contract or client contracts plus 3 months of payslips or invoices, and 3 months of bank statements\n• Minimum income evidence: €3,040/month (4× the Portuguese minimum wage) — confirm current threshold with your consulate\n• Portuguese bank account statement\n• Proof of accommodation: 12-month lease or property deed\n• Private health insurance valid in Portugal\n• Criminal record certificate (apostilled)\n• Birth certificate (apostilled) and marriage certificate if applicable\n• 2 recent passport photos\n• Completed visa application form",
+              ? "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Business plan, in Portuguese\n• Proof of funds (€5,000 minimum recommended, more if hiring)\n• Portuguese bank statement or proof of investment\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Lda company documents, if incorporating\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form"
+              : "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Remote work contract or client contracts\n• 3 months of payslips or invoices, and 3 months of bank statements\n• Minimum income of €3,040/month (confirm the current figure with your consulate)\n• Portuguese bank statement\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form",
           tips: [
             {
               when: (c) => c.british,
-              text: "UK criminal record certificates are issued by the DBS (Disclosure and Barring Service) and must be apostilled by the FCDO. Allow 4–6 weeks.",
+              text: "UK applicants: order an ACRO police certificate. VFS UK says only ACRO is accepted, so a basic DBS check will not do. Check your VFS checklist for the apostille step, and time it close to your appointment because certificates expire after 3–4 months.",
             },
             {
               when: (c) => c.american,
-              text: "US criminal record certificates come from the FBI (Identity History Summary) and must be apostilled. Allow 6–8 weeks — apply early.",
+              text: "US applicants: request the FBI Identity History Summary, then get it apostilled by the US Department of State (a state apostille is not enough). Allow several weeks and apply early.",
             },
           ],
+        },
+        {
+          id: "pt-vfs",
+          pre: true,
+          days: -95,
+          when: (c) => !c.eu,
+          title: "Book your visa appointment (VFS or consulate)",
+          body: (c) =>
+            (c.british || c.american
+              ? "Portuguese visa applications are lodged at a VFS Global centre.\n\n"
+              : "Check whether your country uses a VFS Global centre or the consulate directly.\n\n") +
+            "• Book as soon as your documents are nearly ready\n• Slots can run out for weeks, so check often\n• Take originals and copies, plus your passport",
+          links: (c) => c.british ? ["vfsUK"] : c.american ? ["vfsUS"] : ["consulates"],
+          alert: "vfs",
         },
         {
           id: "pt-visa",
@@ -235,7 +256,13 @@
           days: -100,
           title: "Get your criminal record certificate (apostilled)",
           body: (c) =>
-            `Birth${c.family ? ", marriage and your children's birth" : ""} certificates and your criminal record certificate usually need an apostille, and sometimes a certified Portuguese translation.`,
+            (c.british
+              ? "Order an ACRO police certificate. It is the only UK certificate VFS accepts.\n\n"
+              : c.american
+              ? "Request your FBI Identity History Summary (the FBI rap sheet), then have it apostilled by the US Department of State.\n\n"
+              : "Get a police certificate from your country of nationality, and from any country you have lived in for over a year.\n\n") +
+            `• Certificate issued within the last 3–4 months\n• Apostille on the certificate\n• Apostilled ${c.family ? "birth, marriage and your children's birth" : "birth"} certificates\n• Certified Portuguese translation if asked`,
+          links: (c) => c.british ? ["acro", "apostilleUK"] : c.american ? ["fbi", "apostilleUS"] : ["consulates"],
         },
         schoolPlaces("pt", "Public schools enrol through your local school cluster (agrupamento).", -85),
         arrivalSim("pt", "MEO, Vodafone or NOS"),

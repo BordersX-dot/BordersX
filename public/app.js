@@ -468,34 +468,57 @@
   // the server schema, so fall back to a derived figure / hide the box.
   function renderResults(result) {
     renderProfileTags();
+    const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text || ""; };
 
-    // Verdict banner — use scoreSummary as the top-line verdict
-    document.getElementById("verdict-text").textContent = result.scoreSummary;
+    // On screen: a short overview only.
+    setText("assess-date", today);
+    setText("assess-route", result.planA.title);
+    setText("verdict-text", result.scoreSummary);
+    setText("assess-profile", profileTags().slice(0, 4).join(" · "));
+    setText("assess-alts", [result.planB.title, result.planC.title].filter(Boolean).join("; "));
 
-    // Route A
-    document.getElementById("planA-title").textContent = result.planA.title;
-    document.getElementById("planA-summary").textContent = result.planA.summary;
-
-    // Route B
-    document.getElementById("planB-title").textContent = result.planB.title;
-    document.getElementById("planB-summary").textContent = result.planB.summary;
-    document.getElementById("planB-timeline").textContent = result.planB.timeline;
-    document.getElementById("planB-cost").textContent = result.planB.estimatedCost;
-
-    // Route C
-    document.getElementById("planC-title").textContent = result.planC.title;
-    document.getElementById("planC-summary").textContent = result.planC.summary;
-    document.getElementById("planC-timeline").textContent = result.planC.timeline;
-    document.getElementById("planC-cost").textContent = result.planC.estimatedCost;
-
-    // Key insight
-    document.getElementById("key-insight").textContent = result.keyInsight;
+    // In the downloadable verdict: the full detail.
+    setText("doc-date", `Prepared ${today}`);
+    setText("doc-verdict", result.scoreSummary);
+    [["planA", result.planA], ["planB", result.planB], ["planC", result.planC]].forEach(([id, plan]) => {
+      setText(`${id}-title`, plan.title);
+      setText(`${id}-summary`, plan.summary);
+      setText(`${id}-insight`, plan.insight ? `Note: ${plan.insight}` : "");
+      setText(`${id}-fact`, plan.keyFigure ? `${plan.keyFigure.label}: ${plan.keyFigure.value}` : "");
+      if (id !== "planA") {
+        setText(`${id}-timeline`, plan.timeline);
+        setText(`${id}-cost`, plan.estimatedCost);
+      }
+    });
+    fillList("planA-details", result.planA.details);
+    fillList("planB-steps", result.planB.steps);
+    fillList("planC-steps", result.planC.steps);
+    fillList("doc-actions", result.weeklyActions);
+    setText("key-insight", result.keyInsight);
 
     window.Settler.setup(result, {
       eu: isEuNational(),
       nationality: state.answers.nationality,
       dependants: state.answers.dependants,
       incomeType: state.answers.incomeType,
+    });
+  }
+
+  // "Download" prints only the full verdict; the browser's print dialog saves it as a PDF.
+  const downloadBtn = document.getElementById("btn-download-report");
+  if (downloadBtn) {
+    downloadBtn.addEventListener("click", () => {
+      const previousTitle = document.title;
+      document.title = "BordersX visa assessment";
+      document.body.classList.add("printing-report");
+      const done = () => {
+        document.body.classList.remove("printing-report");
+        document.title = previousTitle;
+        window.removeEventListener("afterprint", done);
+      };
+      window.addEventListener("afterprint", done);
+      window.print();
     });
   }
 
@@ -510,7 +533,9 @@
   }
 
   renderStep();
-  if (location.pathname.replace(/\/+$/, "") === "/settler") window.Settler.start();
+  if (location.pathname.replace(/\/+$/, "") === "/settler") {
+    if (!window.Settler.resumeFromUrl()) window.Settler.start();
+  }
 
   // Auto-start quiz when arriving via /?quiz=1 (from homepage CTA)
   if (new URLSearchParams(location.search).get("quiz") === "1") {

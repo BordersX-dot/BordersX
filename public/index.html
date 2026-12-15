@@ -448,61 +448,74 @@
     <!-- RESULTS -->
     <section class="report" id="screen-results" data-screen hidden>
 
-      <!-- Verdict banner -->
-      <div class="verdict-banner">
-        <div class="verdict-label">Your verdict</div>
-        <p class="verdict-text" id="verdict-text"></p>
-        <div class="profile-tags" id="profile-tags"></div>
-      </div>
-
-      <!-- Route cards: A, B, C -->
-      <div class="routes">
-
-        <div class="route-row route-a">
-          <div class="route-letter">A</div>
-          <div class="route-body">
-            <div class="route-name" id="planA-title"></div>
-            <p class="route-why" id="planA-summary"></p>
-          </div>
-          <div class="route-chips">
-            <span class="chip chip-timeline">Now</span>
-          </div>
+      <!-- Summary: a short, formal overview. The full verdict is the download. -->
+      <div class="assess">
+        <div class="assess-head">
+          <span class="assess-kicker">Preliminary assessment</span>
+          <span class="assess-date" id="assess-date"></span>
         </div>
-
-        <div class="route-row route-b">
-          <div class="route-letter">B</div>
-          <div class="route-body">
-            <div class="route-name" id="planB-title"></div>
-            <p class="route-why" id="planB-summary"></p>
-          </div>
-          <div class="route-chips">
-            <span class="chip chip-timeline" id="planB-timeline"></span>
-            <span class="chip chip-cost" id="planB-cost"></span>
-          </div>
-        </div>
-
-        <div class="route-row route-c">
-          <div class="route-letter">C</div>
-          <div class="route-body">
-            <div class="route-name" id="planC-title"></div>
-            <p class="route-why" id="planC-summary"></p>
-          </div>
-          <div class="route-chips">
-            <span class="chip chip-timeline" id="planC-timeline"></span>
-            <span class="chip chip-cost" id="planC-cost"></span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Key insight -->
-      <div class="insight-box">
-        <div class="insight-icon" aria-hidden="true">✦</div>
-        <div>
-          <div class="insight-label">What catches most people out</div>
-          <p class="insight-text" id="key-insight"></p>
+        <h1 class="assess-route" id="assess-route"></h1>
+        <p class="assess-verdict" id="verdict-text"></p>
+        <dl class="assess-meta">
+          <div><dt>Profile</dt><dd id="assess-profile"></dd></div>
+          <div><dt>Also considered</dt><dd id="assess-alts"></dd></div>
+        </dl>
+        <div class="assess-actions">
+          <button type="button" class="btn btn-primary" id="btn-download-report">Download full verdict (PDF)</button>
+          <span class="assess-hint">Routes, costs, timelines, steps and first-week actions.</span>
         </div>
       </div>
+
+      <!-- Full verdict: hidden on screen, printed when "Download" is used -->
+      <article class="report-doc" id="report-doc" aria-hidden="true">
+        <header class="doc-head">
+          <div class="doc-brand">BordersX</div>
+          <h1>Preliminary visa assessment</h1>
+          <p class="doc-date" id="doc-date"></p>
+        </header>
+        <section>
+          <h2>Client profile</h2>
+          <div class="profile-tags" id="profile-tags"></div>
+        </section>
+        <section>
+          <h2>Summary</h2>
+          <p id="doc-verdict"></p>
+        </section>
+        <section class="doc-route">
+          <h2>1. Recommended route: <span id="planA-title"></span></h2>
+          <p id="planA-summary"></p>
+          <p class="doc-fact" id="planA-fact"></p>
+          <ul id="planA-details"></ul>
+          <p class="doc-note" id="planA-insight"></p>
+        </section>
+        <section class="doc-route">
+          <h2>2. Alternative route: <span id="planB-title"></span></h2>
+          <p id="planB-summary"></p>
+          <p class="doc-fact"><span id="planB-timeline"></span> · <span id="planB-cost"></span></p>
+          <p class="doc-fact" id="planB-fact"></p>
+          <ol id="planB-steps"></ol>
+          <p class="doc-note" id="planB-insight"></p>
+        </section>
+        <section class="doc-route">
+          <h2>3. Longer-term route: <span id="planC-title"></span></h2>
+          <p id="planC-summary"></p>
+          <p class="doc-fact"><span id="planC-timeline"></span> · <span id="planC-cost"></span></p>
+          <p class="doc-fact" id="planC-fact"></p>
+          <ol id="planC-steps"></ol>
+          <p class="doc-note" id="planC-insight"></p>
+        </section>
+        <section>
+          <h2>Key consideration</h2>
+          <p id="key-insight"></p>
+        </section>
+        <section>
+          <h2>First week</h2>
+          <ol id="doc-actions"></ol>
+        </section>
+        <footer class="doc-foot">
+          This is a preliminary assessment based only on the answers you gave. It is general information, not legal, tax or immigration advice. Requirements change often: confirm the detail with a qualified adviser before you act.
+        </footer>
+      </article>
 
       <!-- CTAs -->
       <div class="next-steps">
