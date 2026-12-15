@@ -1585,3 +1585,5 @@ a.logo { text-decoration: none; color: inherit; cursor: pointer; }
 .lawyer-toggle .settler-alert { margin-top: 10px; }
 #results-lawyer-form { margin-top: 12px; }
 @media print { .lawyer-card, .lawyer-toggle { display: none !important; } }
+.settler-booklink { margin: 0; font-size: 0.82rem; color: var(--fg-muted); }
+.settler-booklink a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }

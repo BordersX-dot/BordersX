@@ -337,6 +337,7 @@
       title: "Want a trusted immigration lawyer to review this or talk it through? Request an introduction.",
       button: "Request an introduction",
       consent: "I agree BordersX can share my email and these details with a trusted immigration lawyer so they can contact me. BordersX may receive a referral fee from the lawyer.",
+      bookUrl: "https://bookings.cloud.microsoft/bookwithme/user/13b62a1bb5df45aeb62a8f333ee242fc%40prime-legalfirm.com/meetingtype/_gOw7yoKY0q-JQZCspnuJA2?anonymous&ismsaljsauthenabled=true",
       topics: ["Review my verdict or plan", "Check my documents before I apply", "A general conversation about my options"],
       success: INTRO_THANKS,
     },
@@ -395,6 +396,17 @@
     status.className = "save-status";
     status.setAttribute("role", "status");
     form.append(status);
+    if (cfg.bookUrl) {
+      const book = document.createElement("p");
+      book.className = "settler-booklink";
+      const a = document.createElement("a");
+      a.href = cfg.bookUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Or book a call directly with our trusted legal partner";
+      book.append(a, " (opens their booking page; they handle the details you enter there).");
+      form.append(book);
+    }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       btn.disabled = true;
