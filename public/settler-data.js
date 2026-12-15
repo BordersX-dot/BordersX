@@ -161,6 +161,7 @@
           title: "Get your NIF (tax number)",
           body: "You need a NIF before you can open a bank account, sign a lease or set up utilities. You can get one before arrival through a fiscal representative or an online NIF service — we can help arrange this remotely.",
           links: ["nif"],
+          form: "nif",
         },
         {
           id: "pt-bank",
@@ -170,6 +171,7 @@
           body: (c) =>
             `Use a multi-currency account to move money at close to the mid-market rate, and open a Portuguese account once you have your NIF${c.eu ? "." : " — the visa application requires one."} For the Portuguese account we recommend ActivoBank: digital-first, low fees, and straightforward to open as a new resident.`,
           links: ["activobank", "millenniumbcp", "revolut"],
+          form: "bank",
           tips: [
             {
               when: (c) => c.american,
@@ -189,6 +191,7 @@
           title: "Book cross-border tax advice",
           body: "Confirm whether your income qualifies for NHR2 (IFICI) and plan the timing of your exit from your home tax system before you become Portuguese tax resident.",
           links: ["taxAdvisor"],
+          form: "tax",
         },
         {
           id: "pt-aima",
@@ -246,6 +249,7 @@
               ? "Bring your EHIC to bridge the gap until you're registered with the national health service (SNS)."
               : "Private health insurance is required for your visa and covers you until you're registered with the SNS. We work with a trusted broker who specialises in expat health cover in Portugal.",
           links: ["insurance"],
+          form: "insurance",
           tips: [
             {
               when: (c) => c.eu,

@@ -293,6 +293,8 @@
 
   // Small request forms inside a step. Each posts one event to the same webhook;
   // the Zap's "no event" filter ignores them, so they need their own Zap to reach anyone.
+  const INTRO_CONSENT = "I agree BordersX can share my email with the partner so they can contact me.";
+  const INTRO_THANKS = "Thanks. We'll email you shortly to make the introduction.";
   const STEP_FORMS = {
     vfs: {
       event: "vfs_alert_request",
@@ -304,8 +306,36 @@
       event: "apostille_intro_request",
       title: "Want us to handle your apostilles? We'll introduce you to a trusted apostille service.",
       button: "Request an introduction",
-      consent: "I agree BordersX can share my email with its apostille partner so they can contact me.",
-      success: "Thanks. We'll email you shortly to make the introduction.",
+      consent: INTRO_CONSENT,
+      success: INTRO_THANKS,
+    },
+    nif: {
+      event: "nif_intro_request",
+      title: "Want us to arrange your NIF from abroad? We'll introduce you to a trusted NIF service.",
+      button: "Request an introduction",
+      consent: INTRO_CONSENT,
+      success: INTRO_THANKS,
+    },
+    bank: {
+      event: "bank_intro_request",
+      title: "Want an introduction to our contact at a Portuguese bank?",
+      button: "Request an introduction",
+      consent: INTRO_CONSENT,
+      success: INTRO_THANKS,
+    },
+    insurance: {
+      event: "insurance_intro_request",
+      title: "Want an introduction to a trusted health insurance broker?",
+      button: "Request an introduction",
+      consent: INTRO_CONSENT,
+      success: INTRO_THANKS,
+    },
+    tax: {
+      event: "tax_intro_request",
+      title: "Want an introduction to a cross-border tax adviser?",
+      button: "Request an introduction",
+      consent: INTRO_CONSENT,
+      success: INTRO_THANKS,
     },
   };
 
