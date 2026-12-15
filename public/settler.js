@@ -11,6 +11,8 @@
   const BANNER_DISMISSED_KEY = "bordersx_banner_dismissed";
   const PROFILE_KEY = "bordersx_profile";
   const SAVE_HOOK_URL = "https://hooks.zapier.com/hooks/catch/29005760/41l1km7/";
+  // Introduction and alert requests go to their own Zap, separate from signups and saved progress.
+  const REQUEST_HOOK_URL = "https://hooks.zapier.com/hooks/catch/29005760/4r76iix/";
   const SAVE_CARD_MIN_DONE = 3;
 
   let ctx = null;
@@ -381,7 +383,7 @@
       btn.disabled = true;
       const profile = loadProfile();
       try {
-        const res = await fetch(SAVE_HOOK_URL, {
+        const res = await fetch(REQUEST_HOOK_URL, {
           method: "POST",
           body: JSON.stringify({
             event: cfg.event,
