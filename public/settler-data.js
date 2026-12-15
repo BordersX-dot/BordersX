@@ -129,6 +129,9 @@
               : "Check whether your country uses a VFS Global centre or the consulate directly.\n\n") +
             "• Book as soon as your documents are nearly ready\n• Slots can run out for weeks, so check often\n• Take originals and copies, plus your passport",
           links: (c) => c.british ? ["vfsUK"] : c.american ? ["vfsUS"] : ["consulates"],
+          tips: [
+            { text: "If VFS shows an error code such as 403201, it is blocking the request, not rejecting you. Turn off any VPN, use a private window in Chrome or Firefox, clear VFS cookies, and try again." },
+          ],
           alert: "vfs",
         },
         {
