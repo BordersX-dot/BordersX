@@ -132,7 +132,7 @@
           tips: [
             { text: "If VFS shows an error code such as 403201, it is blocking the request, not rejecting you. Turn off any VPN, use a private window in Chrome or Firefox, clear VFS cookies, and try again." },
           ],
-          alert: "vfs",
+          form: "vfs",
         },
         {
           id: "pt-visa",
@@ -266,6 +266,7 @@
               : "Get a police certificate from your country of nationality, and from any country you have lived in for over a year.\n\n") +
             `• Certificate issued within the last 3–4 months\n• Apostille on the certificate\n• Apostilled ${c.family ? "birth, marriage and your children's birth" : "birth"} certificates\n• Certified Portuguese translation if asked`,
           links: (c) => c.british ? ["acro", "apostilleUK"] : c.american ? ["fbi", "apostilleUS"] : ["consulates"],
+          form: "apostille",
         },
         schoolPlaces("pt", "Public schools enrol through your local school cluster (agrupamento).", -85),
         arrivalSim("pt", "MEO, Vodafone or NOS"),

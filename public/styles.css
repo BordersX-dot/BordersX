@@ -1542,3 +1542,6 @@ html { scroll-behavior: smooth; }
 
 /* hidden screens stay hidden even when a class sets display */
 [hidden] { display: none !important; }
+
+.settler-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.82rem; line-height: 1.45; color: var(--fg-mid); }
+.settler-consent input { margin-top: 3px; flex: none; }

@@ -291,13 +291,30 @@
     return wrap;
   }
 
-  // Slot-alert waitlist for visa-centre appointments. Monitoring is not live
-  // yet, so this only records interest through the same webhook as signups.
-  function renderAlert(kind) {
+  // Small request forms inside a step. Each posts one event to the same webhook;
+  // the Zap's "no event" filter ignores them, so they need their own Zap to reach anyone.
+  const STEP_FORMS = {
+    vfs: {
+      event: "vfs_alert_request",
+      title: "Get an alert when visa appointment slots open",
+      button: "Join the alert list",
+      success: "You're on the list. We'll email you when slot alerts go live.",
+    },
+    apostille: {
+      event: "apostille_intro_request",
+      title: "Want us to handle your apostilles? We'll introduce you to a trusted apostille service.",
+      button: "Request an introduction",
+      consent: "I agree BordersX can share my email with its apostille partner so they can contact me.",
+      success: "Thanks. We'll email you shortly to make the introduction.",
+    },
+  };
+
+  function renderForm(kind, step) {
+    const cfg = STEP_FORMS[kind];
     const form = document.createElement("form");
     form.className = "settler-alert";
     const label = document.createElement("strong");
-    label.textContent = "Get an alert when visa appointment slots open";
+    label.textContent = cfg.title;
     const row = document.createElement("div");
     row.className = "settler-alert-row";
     const input = document.createElement("input");
@@ -310,30 +327,49 @@
     const btn = document.createElement("button");
     btn.type = "submit";
     btn.className = "btn btn-gold";
-    btn.textContent = "Join the alert list";
+    btn.textContent = cfg.button;
     row.append(input, btn);
+    form.append(label, row);
+    let consent = null;
+    if (cfg.consent) {
+      const wrap = document.createElement("label");
+      wrap.className = "settler-consent";
+      consent = document.createElement("input");
+      consent.type = "checkbox";
+      consent.required = true;
+      const text = document.createElement("span");
+      text.textContent = cfg.consent;
+      wrap.append(consent, text);
+      form.append(wrap);
+    }
     const status = document.createElement("p");
     status.className = "save-status";
     status.setAttribute("role", "status");
-    form.append(label, row, status);
+    form.append(status);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       btn.disabled = true;
+      const profile = loadProfile();
       try {
         const res = await fetch(SAVE_HOOK_URL, {
           method: "POST",
           body: JSON.stringify({
-            event: `${kind}_alert_request`,
+            event: cfg.event,
             email: input.value.trim(),
-            nationality: loadProfile()?.nationality || "",
-            visaType: loadProfile()?.visaType || "",
+            consentToShare: consent ? consent.checked : false,
+            nationality: profile?.nationality || "",
+            visaType: profile?.visaType || "",
+            stage: ctx?.stage || "",
+            family: !!ctx?.family,
+            step: step.id,
             savedAt: new Date().toISOString(),
           }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         row.hidden = true;
+        if (form.querySelector(".settler-consent")) form.querySelector(".settler-consent").hidden = true;
         status.classList.remove("is-error");
-        status.textContent = "You're on the list. We'll email you when slot alerts go live.";
+        status.textContent = cfg.success;
       } catch {
         status.classList.add("is-error");
         status.textContent = "Something went wrong. Try again.";
@@ -425,7 +461,7 @@
         });
 
         li.append(top, body, ...tips);
-        if (step.alert) li.append(renderAlert(step.alert));
+        if (step.form) li.append(renderForm(step.form, step));
         li.append(footer);
         list.appendChild(li);
       });
