@@ -1545,3 +1545,6 @@ html { scroll-behavior: smooth; }
 
 .settler-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.82rem; line-height: 1.45; color: var(--fg-mid); }
 .settler-consent input { margin-top: 3px; flex: none; }
+
+.home-perk { max-width: 1080px; margin: -16px auto 40px; padding: 0 28px; text-align: center; font-size: 0.95rem; color: var(--fg-mid); }
+@media (max-width: 860px) { .home-perk { padding: 0 20px; margin-top: -8px; } }
