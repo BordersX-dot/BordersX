@@ -29,7 +29,33 @@ const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KE
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "100kb" }));
+
+// Simple in-memory per-IP rate limiter (protects the paid Anthropic call and email endpoints).
+function rateLimit({ windowMs, max, message }) {
+  const hits = new Map();
+  setInterval(() => {
+    const now = Date.now();
+    for (const [ip, arr] of hits) {
+      const fresh = arr.filter((t) => now - t < windowMs);
+      if (fresh.length) hits.set(ip, fresh); else hits.delete(ip);
+    }
+  }, 60_000).unref();
+  return (req, res, next) => {
+    const now = Date.now();
+    const arr = (hits.get(req.ip) || []).filter((t) => now - t < windowMs);
+    if (arr.length >= max) {
+      res.set("Retry-After", String(Math.ceil(windowMs / 1000)));
+      return res.status(429).json({ error: message });
+    }
+    arr.push(now);
+    hits.set(req.ip, arr);
+    next();
+  };
+}
+const analyzeLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 6, message: "Too many requests. Please try again in an hour." });
+const signupLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 15, message: "Too many requests. Please try again later." });
 app.use(express.static(path.join(__dirname, "public")));
 
 // Direct link to the Settler module: same page as the homepage, and app.js
@@ -39,6 +65,10 @@ app.get("/settler", (req, res) => {
 });
 
 // AIMA Appointment Tracker page
+for (const [route, file] of [["/privacy", "privacy.html"], ["/terms", "terms.html"], ["/cookies", "cookies.html"]]) {
+  app.get(route, (req, res) => res.sendFile(path.join(__dirname, "public", file)));
+}
+
 app.get("/aima", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "aima.html"));
 });
@@ -91,7 +121,7 @@ const AimaSignupSchema = z.object({
   fullName: z.string().max(100).optional(),
 });
 
-app.post("/api/aima-signup", (req, res) => {
+app.post("/api/aima-signup", signupLimit, (req, res) => {
   const parsed = AimaSignupSchema.safeParse(req.body);
   if (!parsed.success) {
     const firstError = parsed.error.errors[0]?.message || "Invalid submission.";
@@ -277,7 +307,7 @@ function buildConditionalConstraints(a) {
 
   if (a.incomeType === "Remote worker for a foreign employer") {
     constraints.push(
-      "The client is a remote worker employed by a foreign company. The Portugal D8 Digital Nomad Visa is their primary near-term route — it was specifically created for this profile. Minimum income requirement is approximately €3,480/month (4× Portuguese minimum wage). Prioritise D8 in planB."
+      "The client is a remote worker employed by a foreign company. The Portugal D8 Digital Nomad Visa is their primary near-term route — it was specifically created for this profile. Minimum income requirement is approximately €3,680/month (4× the €920 Portuguese minimum wage). Prioritise D8 in planB."
     );
   }
 
@@ -412,10 +442,10 @@ You will receive a client's answers to 8 intake questions: nationality, income t
 - Tailor everything to the exact combination of answers given — do not give generic answers that would apply to anyone.
 - **Portugal only**: BordersX currently covers Portugal only, and every client is moving to Portugal. Plans A, B and C must all be about living in Portugal — do not recommend residency, visa, tax or citizenship programs in any other country, and do not compare Portugal against other destinations.
 - **Key Portuguese visa routes to consider based on client profile**:
-  - **D7 (Passive Income Visa)**: for retirees and those living off pension, investment, rental or savings income. Minimum ~€820/month passive income. Best paired with NHR2/IFICI tax regime.
-  - **D8 (Digital Nomad Visa)**: for remote workers employed by or contracting with foreign companies. Minimum ~€3,480/month income. Cannot be used by business owners of Portuguese companies.
+  - **D7 (Passive Income Visa)**: for retirees and those living off pension, investment, rental or savings income. Minimum ~€920/month passive income (the 2026 Portuguese minimum wage), plus 50% per extra adult and 30% per child. Best paired with NHR2/IFICI tax regime.
+  - **D8 (Digital Nomad Visa)**: for remote workers employed by or contracting with foreign companies. Minimum ~€3,680/month income. Cannot be used by business owners of Portuguese companies.
   - **D2 (Entrepreneur / Business Visa)**: for entrepreneurs, founders, freelancers registered as independent service providers, and business investors. Requires either establishing a Portuguese company with a viable business plan and sufficient capital, OR demonstrating as an independent service provider (recibo verde) with foreign clients. No fixed minimum income threshold but must demonstrate financial self-sufficiency. This is the right route for business owners, self-employed professionals, and founders — not D7 or D8.
-  - **Golden Visa (ARI)**: capital investment route, minimum €500,000 into qualifying Portuguese investment fund. Requires only 7 days/year physical presence. Path to citizenship after 5 years.
+  - **Golden Visa (ARI)**: capital investment route, minimum €500,000 into qualifying Portuguese investment fund. Requires only 7 days/year physical presence. Path to citizenship after 10 years of legal residence (the rule changed from 5 years in 2026).
   - **D3 (Highly Qualified Activity)**: for professionals with university degrees taking up employment in Portugal with a qualified employer.
 - If the client claims European ancestry, evaluate citizenship-by-descent as a candidate for Plan C, framed around what it means for their move to Portugal: an EU passport lets them live in Portugal under EU free movement with no visa. If the ancestry is Portuguese, assess Portuguese citizenship by descent directly.
 - If the client is American, always account for US worldwide taxation and, where relevant to their goal, the exit tax implications of any eventual renunciation.
@@ -515,7 +545,7 @@ function extractJsonCandidates(text) {
   return candidates;
 }
 
-app.post("/api/analyze", async (req, res) => {
+app.post("/api/analyze", analyzeLimit, async (req, res) => {
   const parsedAnswers = AnswersSchema.safeParse(req.body);
   if (!parsedAnswers.success) {
     return res.status(400).json({ error: "Invalid submission.", details: parsedAnswers.error.flatten() });

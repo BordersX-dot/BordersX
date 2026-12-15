@@ -102,10 +102,10 @@
           title: (c) => c.passive ? "Gather your D7 visa documents" : c.entrepreneur ? "Gather your D2 visa documents" : "Gather your D8 visa documents",
           body: (c) =>
             c.passive
-              ? "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Passive income: 3–6 months of statements (minimum €760/month, plus €380 per extra adult and €228 per child)\n• Portuguese bank statement (about €9,120 for one applicant)\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form"
+              ? "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Passive income: 3–6 months of statements (minimum €920/month, plus €460 per extra adult and €276 per child)\n• Portuguese bank statement (about €11,040 for one applicant, 12 months of the minimum)\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form"
               : c.entrepreneur
               ? "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Business plan, in Portuguese\n• Proof of funds (€5,000 minimum recommended, more if hiring)\n• Portuguese bank statement or proof of investment\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Lda company documents, if incorporating\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form"
-              : "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Remote work contract or client contracts\n• 3 months of payslips or invoices, and 3 months of bank statements\n• Minimum income of €3,040/month (confirm the current figure with your consulate)\n• Portuguese bank statement\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form",
+              : "Start collecting these early. Some take weeks.\n\n• Passport, 6+ months valid\n• Remote work contract or client contracts\n• 3 months of payslips or invoices, and 3 months of bank statements\n• Minimum income of €3,680/month, four times the €920 minimum wage (confirm the current figure with your consulate)\n• Portuguese bank statement\n• 12-month lease or property deed\n• Private health insurance for Portugal\n• Criminal record certificate, apostilled\n• Birth certificate, apostilled (and marriage certificate if relevant)\n• 2 passport photos\n• Completed visa application form",
           tips: [
             {
               when: (c) => c.british,
@@ -200,7 +200,7 @@
           days: -60,
           when: (c) => !c.eu,
           title: "Start the AIMA appointment process now",
-          body: "AIMA appointments are backlogged 8–12 weeks. Start booking before you travel or the day you arrive — waiting until month 2–3 causes serious delays.",
+          body: "AIMA appointments are backlogged 8–12 weeks. Start booking before you travel or the day you arrive — waiting until month 2–3 causes serious delays.\n\nBudget for the fees (AIMA table updated 1 March 2026):\n• First temporary residence permit: €185.60 at the current reduced rate (€99.80 to open the file plus €85.80 for the permit). The standard rate is €247.30.\n• Renewals are cheaper through the AIMA portal (about €85.80 for the permit, plus €99.80 to process the request).\n• AIMA adjusts fees every 1 March, so check the official table before you pay.",
         },
         {
           id: "pt-home",

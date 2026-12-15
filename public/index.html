@@ -251,7 +251,7 @@
 
       <!-- Footer row -->
       <div class="home-footer-row">
-        <div class="home-footer-copy">© 2025 BordersX</div>
+        <div class="home-footer-copy">© 2026 BordersX · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></div>
         <div class="home-footer-disclaimer">Not legal advice. Always verify with an authorised immigration lawyer before making decisions about your visa.</div>
       </div>
 
@@ -424,9 +424,10 @@
       <p class="lede">Enter your email to unlock your personalised Mobility Score and full strategy.</p>
       <form id="email-form">
         <input type="email" id="email-input" class="text-input text-input-lg" placeholder="you@example.com" required />
+        <label class="consent-row"><input type="checkbox" id="email-consent" required /><span>I agree to the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>, and to BordersX emailing me my results.</span></label>
         <button class="btn btn-primary btn-block" type="submit" id="btn-reveal">Reveal My Strategy</button>
       </form>
-      <p class="fine-print">We'll only use this to send your results and relevant mobility updates. No spam.</p>
+      <p class="fine-print">We'll only email your results. We'll ask separately before sending you anything else.</p>
       <div class="nav-row nav-row-single">
         <button class="btn btn-ghost" id="btn-back-email">Back</button>
       </div>
@@ -590,8 +591,24 @@
 
   <footer class="footer">
     <div>BordersX — Portugal immigration guidance. Not legal or tax advice; check your plan with a licensed adviser before you act on it.</div>
+    <div class="footer-links"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a></div>
   </footer>
 
+  <div class="cookie-note" id="cookie-note" role="region" aria-label="Cookie notice" hidden>
+    <p>BordersX uses only essential browser storage to save your checklist progress. No advertising or analytics cookies. <a href="/cookies">Details</a></p>
+    <button type="button" class="btn btn-primary" id="cookie-ok">Got it</button>
+  </div>
+  <script>
+    (function () {
+      var n = document.getElementById("cookie-note");
+      try { if (localStorage.getItem("bx-cookie-ok") === "1") return; } catch (e) {}
+      n.hidden = false;
+      document.getElementById("cookie-ok").addEventListener("click", function () {
+        n.hidden = true;
+        try { localStorage.setItem("bx-cookie-ok", "1"); } catch (e) {}
+      });
+    })();
+  </script>
   <script src="/settler-data.js"></script>
   <script src="/settler.js"></script>
   <script src="/app.js"></script>

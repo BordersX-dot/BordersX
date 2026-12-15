@@ -1548,3 +1548,16 @@ html { scroll-behavior: smooth; }
 
 .home-perk { max-width: 1080px; margin: -16px auto 40px; padding: 0 28px; text-align: center; font-size: 0.95rem; color: var(--fg-mid); }
 @media (max-width: 860px) { .home-perk { padding: 0 20px; margin-top: -8px; } }
+
+/* Legal links, consent and cookie notice */
+html, body { max-width: 100%; overflow-x: clip; }
+.home-footer-copy a, .footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer-links { margin-top: 6px; }
+.consent-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 4px; font-size: 0.82rem; line-height: 1.45; color: var(--fg-muted); text-align: left; }
+.consent-row input { margin-top: 3px; flex: none; }
+.consent-row a { color: inherit; text-decoration: underline; }
+.cookie-note { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 560px; margin: 0 auto; display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 14px 16px; background: #0f1630; color: #fff; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.25); font-size: 0.82rem; line-height: 1.45; }
+.cookie-note p { margin: 0; }
+.cookie-note a { color: #fff; text-decoration: underline; }
+.cookie-note .btn { flex: none; padding: 8px 16px; font-size: 0.82rem; }
+@media (max-width: 520px) { .cookie-note { flex-direction: column; align-items: stretch; } }

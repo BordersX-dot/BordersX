@@ -383,6 +383,7 @@
     destinationOtherInput.hidden = true;
     incomeLevelOptions.innerHTML = "";
     document.getElementById("email-input").value = "";
+    document.getElementById("email-consent").checked = false;
     renderStep();
     showScreen("intro");
   });
