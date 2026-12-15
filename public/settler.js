@@ -404,7 +404,7 @@
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = "Or book a call directly with our trusted legal partner";
-      book.append(a, " (opens their booking page; they handle the details you enter there).");
+      book.append(a, " (opens their booking page; they handle the details you enter there). BordersX may receive a referral fee if you book.");
       form.append(book);
     }
     form.addEventListener("submit", async (e) => {
