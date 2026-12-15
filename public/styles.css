@@ -1575,3 +1575,13 @@ html, body { max-width: 100%; overflow-x: clip; }
 }
 
 a.logo { text-decoration: none; color: inherit; cursor: pointer; }
+
+/* Lawyer introduction */
+.lawyer-card { margin: 22px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-2); }
+.lawyer-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.lawyer-card p { margin: 0 0 12px; color: var(--fg-muted); font-size: 0.9rem; }
+.lawyer-card .settler-alert { margin-top: 0; background: transparent; border: 0; padding: 0; }
+.lawyer-toggle { margin-top: 12px; }
+.lawyer-toggle .settler-alert { margin-top: 10px; }
+#results-lawyer-form { margin-top: 12px; }
+@media print { .lawyer-card, .lawyer-toggle { display: none !important; } }

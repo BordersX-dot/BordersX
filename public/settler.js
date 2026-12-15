@@ -332,6 +332,14 @@
       consent: INTRO_CONSENT,
       success: INTRO_THANKS,
     },
+    lawyer: {
+      event: "lawyer_intro_request",
+      title: "Want a trusted immigration lawyer to review this or talk it through? Request an introduction.",
+      button: "Request an introduction",
+      consent: "I agree BordersX can share my email and these details with a trusted immigration lawyer so they can contact me. BordersX may receive a referral fee from the lawyer.",
+      topics: ["Review my verdict or plan", "Check my documents before I apply", "A general conversation about my options"],
+      success: INTRO_THANKS,
+    },
     tax: {
       event: "tax_intro_request",
       title: "Want an introduction to a cross-border tax adviser?",
@@ -341,7 +349,7 @@
     },
   };
 
-  function renderForm(kind, step) {
+  function renderForm(kind, step, extra = {}) {
     const cfg = STEP_FORMS[kind];
     const form = document.createElement("form");
     form.className = "settler-alert";
@@ -355,13 +363,22 @@
     input.className = "text-input";
     input.placeholder = "you@example.com";
     input.setAttribute("aria-label", "Email address");
-    input.value = loadProfile()?.email || "";
+    input.value = extra.email || loadProfile()?.email || "";
     const btn = document.createElement("button");
     btn.type = "submit";
     btn.className = "btn btn-gold";
     btn.textContent = cfg.button;
     row.append(input, btn);
-    form.append(label, row);
+    let topic = null;
+    if (cfg.topics) {
+      topic = document.createElement("select");
+      topic.className = "text-input";
+      topic.setAttribute("aria-label", "What would you like help with?");
+      cfg.topics.forEach((t) => topic.append(new Option(t, t)));
+      form.append(label, topic, row);
+    } else {
+      form.append(label, row);
+    }
     let consent = null;
     if (cfg.consent) {
       const wrap = document.createElement("label");
@@ -389,16 +406,18 @@
             event: cfg.event,
             email: input.value.trim(),
             consentToShare: consent ? consent.checked : false,
-            nationality: profile?.nationality || "",
-            visaType: profile?.visaType || "",
+            nationality: extra.nationality || profile?.nationality || "",
+            visaType: extra.visaType || profile?.visaType || "",
             stage: ctx?.stage || "",
             family: !!ctx?.family,
             step: step.id,
+            topic: topic ? topic.value : "",
             savedAt: new Date().toISOString(),
           }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         row.hidden = true;
+        if (topic) topic.hidden = true;
         if (form.querySelector(".settler-consent")) form.querySelector(".settler-consent").hidden = true;
         status.classList.remove("is-error");
         status.textContent = cfg.success;
@@ -411,7 +430,38 @@
     return form;
   }
 
+  // A small "talk to a lawyer" button that reveals the intro form on demand.
+  function renderLawyerToggle(step, extra = {}, label = "Talk to a trusted immigration lawyer") {
+    const wrap = document.createElement("div");
+    wrap.className = "lawyer-toggle";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-ghost";
+    btn.textContent = label;
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      if (wrap.querySelector("form")) {
+        wrap.querySelector("form").hidden = !wrap.querySelector("form").hidden;
+      } else {
+        wrap.append(renderForm("lawyer", step, extra));
+      }
+      const open = wrap.querySelector("form") && !wrap.querySelector("form").hidden;
+      btn.setAttribute("aria-expanded", String(!!open));
+    });
+    wrap.append(btn);
+    return wrap;
+  }
+
   function render() {
+    const lawyerSlot = document.getElementById("settler-lawyer");
+    if (lawyerSlot && !lawyerSlot.dataset.ready) {
+      lawyerSlot.dataset.ready = "1";
+      const h = document.createElement("h3");
+      h.textContent = "Talk to a lawyer";
+      const p = document.createElement("p");
+      p.textContent = "Want a professional to check your plan or your documents? We can introduce you to a trusted immigration lawyer.";
+      lawyerSlot.append(h, p, renderLawyerToggle({ id: "checklist" }));
+    }
     const saved = loadSaved(current.key);
     const done = new Set(saved.done);
     const today = new Date();
@@ -494,6 +544,7 @@
 
         li.append(top, body, ...tips);
         if (step.form) li.append(renderForm(step.form, step));
+        if (step.lawyer) li.append(renderLawyerToggle(step));
         li.append(footer);
         list.appendChild(li);
       });
@@ -885,5 +936,11 @@
   renderPickerCountries();
   refreshResumeBanner();
 
-  window.Settler = { setup, refreshResumeBanner, start, resumeFromUrl };
+  // Renders the lawyer-introduction form into a container (used on the results page).
+  function renderLawyerInto(container, extra) {
+    container.innerHTML = "";
+    container.append(renderLawyerToggle({ id: "results" }, extra || {}, "Or request an introduction to a lawyer"));
+  }
+
+  window.Settler = { setup, refreshResumeBanner, start, resumeFromUrl, renderLawyerInto };
 })();

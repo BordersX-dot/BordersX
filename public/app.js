@@ -504,6 +504,11 @@
     fillList("planB-steps", result.planB.steps);
     fillList("planC-steps", result.planC.steps);
     fillList("doc-actions", result.weeklyActions);
+    window.Settler.renderLawyerInto(document.getElementById("results-lawyer-form"), {
+      email: state.email,
+      nationality: state.answers.nationality === "Other" ? state.answers.nationalityOther : state.answers.nationality,
+      visaType: (result.planA && result.planA.title) || "",
+    });
     setText("key-insight", result.keyInsight);
 
     window.Settler.setup(result, {

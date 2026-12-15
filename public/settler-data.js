@@ -96,6 +96,7 @@
       steps: [
         {
           id: "pt-visa-docs",
+          lawyer: true,
           pre: true,
           days: -120,
           when: (c) => !c.eu,
@@ -136,6 +137,7 @@
         },
         {
           id: "pt-visa",
+          lawyer: true,
           pre: true,
           days: -90,
           when: (c) => !c.eu,
