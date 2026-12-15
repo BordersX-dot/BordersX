@@ -56,6 +56,9 @@ function rateLimit({ windowMs, max, message }) {
 }
 const analyzeLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 6, message: "Too many requests. Please try again in an hour." });
 const signupLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 15, message: "Too many requests. Please try again later." });
+// AIMA appointment tracker is switched off for now. Old links go to the homepage.
+// To bring it back, delete these two routes and the 410 in /api/aima-signup.
+app.get(["/aima", "/aima.html"], (req, res) => res.redirect(302, "/"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // Direct link to the Settler module: same page as the homepage, and app.js
@@ -69,9 +72,6 @@ for (const [route, file] of [["/privacy", "privacy.html"], ["/terms", "terms.htm
   app.get(route, (req, res) => res.sendFile(path.join(__dirname, "public", file)));
 }
 
-app.get("/aima", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "aima.html"));
-});
 
 // AIMA signup endpoint — saves subscriber to /data/aima-subscribers.json
 const AIMA_SUBSCRIBERS_PATH = process.env.DATA_DIR
@@ -122,6 +122,8 @@ const AimaSignupSchema = z.object({
 });
 
 app.post("/api/aima-signup", signupLimit, (req, res) => {
+  return res.status(410).json({ error: "The AIMA appointment tracker is currently unavailable." });
+  // eslint-disable-next-line no-unreachable
   const parsed = AimaSignupSchema.safeParse(req.body);
   if (!parsed.success) {
     const firstError = parsed.error.errors[0]?.message || "Invalid submission.";
