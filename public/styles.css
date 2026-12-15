@@ -1561,3 +1561,15 @@ html, body { max-width: 100%; overflow-x: clip; }
 .cookie-note a { color: #fff; text-decoration: underline; }
 .cookie-note .btn { flex: none; padding: 8px 16px; font-size: 0.82rem; }
 @media (max-width: 520px) { .cookie-note { flex-direction: column; align-items: stretch; } }
+
+/* Mobile hero: readable headline and module buttons above the fold */
+@media (max-width: 640px) {
+  .home-hero { padding-top: 36px; background: linear-gradient(180deg, #3A4373 0%, #1B2450 40%, #0B1233 100%); }
+  .hero-brand { margin-bottom: 16px; font-size: 1.6rem; }
+  .home-headline { font-size: clamp(2.3rem, 10vw, 3rem); margin-bottom: 14px; }
+  .home-tagline { font-size: 1rem; margin-bottom: 22px; color: rgba(255,255,255,0.9); }
+  .hero-steps { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+  .hero-step { padding: 12px 10px; align-items: center; text-align: center; }
+  .hero-step .hs-desc { display: none; }
+  .hero-step .hs-name { font-size: 0.95rem; }
+}
