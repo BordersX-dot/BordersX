@@ -113,7 +113,7 @@
             },
             {
               when: (c) => c.american,
-              text: "US applicants: request the FBI Identity History Summary, then get it apostilled by the US Department of State (a state apostille is not enough). Allow several weeks and apply early.",
+              text: "US applicants: request the FBI Identity History Summary, then get it apostilled at federal level (a state apostille is not enough). Allow several weeks and apply early.",
             },
           ],
         },
@@ -266,10 +266,10 @@
             (c.british
               ? "Order an ACRO police certificate. It is the only UK certificate VFS accepts.\n\n"
               : c.american
-              ? "Request your FBI Identity History Summary (the FBI rap sheet), then have it apostilled by the US Department of State.\n\n"
+              ? "Request your FBI Identity History Summary (the FBI rap sheet), then have it apostilled. Our trusted apostille provider can do this for you.\n\n"
               : "Get a police certificate from your country of nationality, and from any country you have lived in for over a year.\n\n") +
             `• Certificate issued within the last 3–4 months\n• Apostille on the certificate\n• Apostilled ${c.family ? "birth, marriage and your children's birth" : "birth"} certificates\n• Certified Portuguese translation if asked`,
-          links: (c) => c.british ? ["acro", "apostilleUK"] : c.american ? ["fbi", "apostilleUS"] : ["consulates"],
+          links: (c) => c.british ? ["acro", "apostilleUK"] : c.american ? ["fbi"] : ["consulates"],
           form: "apostille",
         },
         schoolPlaces("pt", "Public schools enrol through your local school cluster (agrupamento).", -85),

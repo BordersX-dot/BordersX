@@ -306,8 +306,8 @@
     },
     apostille: {
       event: "apostille_intro_request",
-      title: "Want us to handle your apostilles? We'll introduce you to a trusted apostille service.",
-      button: "Request an introduction",
+      title: "Request an intro to our trusted apostille provider and get a discount.",
+      button: "Request intro",
       consent: INTRO_CONSENT,
       success: INTRO_THANKS,
     },
