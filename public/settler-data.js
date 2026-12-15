@@ -34,7 +34,6 @@
     activobank: { label: "Open an ActivoBank account", url: "https://www.activobank.pt" },
     millenniumbcp: { label: "Get a Millennium BCP introduction", url: CALENDLY, note: "We can introduce you to our contact at Millennium BCP — open your Portuguese account before you leave the UK." },
     insurance: { label: "Get an insurance introduction", url: CALENDLY, note: "We work with a trusted broker for health insurance in Portugal. We'll make the introduction directly." },
-    nif: { label: "Book a NIF introduction call", url: CALENDLY, note: "We'll introduce you to a trusted NIF service — no need to be in Portugal." },
     rentals: { label: "Browse long-term rentals", url: "https://www.idealista.pt/en/arrendar-casas/" },
     buyProperty: { label: "Browse properties for sale", url: "https://www.idealista.pt/en/comprar-casas/" },
     acro: { label: "Order your ACRO police certificate", url: "https://www.acro.police.uk/s/acro-services/police-certificates" },
@@ -162,7 +161,6 @@
           days: -150,
           title: "Get your NIF (tax number)",
           body: "You need a NIF before you can open a bank account, sign a lease or set up utilities. You can get one before arrival through a fiscal representative or an online NIF service — we can help arrange this remotely.",
-          links: ["nif"],
           form: "nif",
         },
         {
