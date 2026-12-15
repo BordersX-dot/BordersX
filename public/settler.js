@@ -306,7 +306,7 @@
     },
     apostille: {
       event: "apostille_intro_request",
-      title: "Request an intro to our trusted apostille provider and get a discount.",
+      title: "Request an intro to our trusted apostille provider and get a 10% discount.",
       button: "Request intro",
       consent: INTRO_CONSENT,
       success: INTRO_THANKS,
