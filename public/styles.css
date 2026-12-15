@@ -1573,3 +1573,5 @@ html, body { max-width: 100%; overflow-x: clip; }
   .hero-step .hs-desc { display: none; }
   .hero-step .hs-name { font-size: 0.95rem; }
 }
+
+a.logo { text-decoration: none; color: inherit; cursor: pointer; }

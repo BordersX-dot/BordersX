@@ -151,6 +151,14 @@
     screens[name].scrollIntoView({ block: "start", behavior: "instant" });
   }
 
+  // Clicking the BordersX logo anywhere in the flow returns to the homepage.
+  document.getElementById("logo-home").addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    if (location.pathname !== "/") history.replaceState(null, "", "/");
+    showScreen("intro");
+  });
+
   // Lets settler.js switch screens without owning the screen list.
   window.BordersX = { showScreen };
 
@@ -424,11 +432,11 @@
         throw new Error(data.error || "Unknown error");
       }
       renderResults(data.result);
-      showScreen("results");
+      if (!screens.loading.hidden) showScreen("results"); // skip if the user went home meanwhile
     } catch (err) {
       document.getElementById("error-message").textContent =
         err.message || "We couldn't generate your strategy. Please try again.";
-      showScreen("error");
+      if (!screens.loading.hidden) showScreen("error");
     }
   }
 
