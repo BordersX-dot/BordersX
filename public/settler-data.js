@@ -41,8 +41,8 @@
     fbi: { label: "Request your FBI Identity History Summary", url: "https://www.edo.cjis.gov" },
     apostilleUK: { label: "Get the UK apostille (gov.uk)", url: "https://www.gov.uk/get-document-legalised" },
     apostilleUS: { label: "US apostille and authentication", url: "https://travel.state.gov/en/international-travel/living-abroad/criminal-records.html" },
-    vfsUK: { label: "VFS Global Portugal (UK)", url: "https://www.vfsglobal.com/one-pager/portugal/uk/english/" },
-    vfsUS: { label: "VFS Global Portugal (USA)", url: "https://www.vfsglobal.com/one-pager/portugal/usa/english" },
+    vfsUK: { label: "Book at VFS Global (UK)", url: "https://visa.vfsglobal.com/gbr/en/prt/" },
+    vfsUS: { label: "Book at VFS Global (USA)", url: "https://visa.vfsglobal.com/usa/en/prt/" },
     consulates: { label: "Find your Portuguese consulate", url: "https://portaldascomunidades.mne.gov.pt/pt/rede-consular" },
     languageSchool: { label: "Start learning Portuguese", url: "https://www.portugueseonline.pt/" },
   };
