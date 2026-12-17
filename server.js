@@ -210,6 +210,7 @@ const NATIONALITY_TEXT_PATTERN = /^[\p{L}\s'-]+$/u;
 const AnswersSchema = z
   .object({
     email: z.string().email(),
+    source: z.string().max(40).regex(/^[a-z0-9_-]*$/).optional(),
     nationality: z.enum(["British", "American", "Other"]),
     nationalityOther: z.string().max(100).optional(),
     incomeType: z.string().min(1).max(200),
@@ -355,6 +356,7 @@ function notifyNewLead(lead) {
         `Income type: ${lead.income_type}`,
         `Income level: ${lead.income_level}`,
         `Mobility score: ${lead.mobility_score}`,
+        `Source: ${lead.source || "direct"}`,
         `Timestamp: ${lead.timestamp}`,
       ].join("\n"),
     })
@@ -620,6 +622,7 @@ Produce the full BordersX mobility strategy for this client now. Remember: all c
         dependants: a.dependants,
         timeline: a.timeline,
         mobility_score: parsedResult.data.mobilityScore,
+        source: a.source || "direct",
         timestamp: new Date().toISOString(),
       };
       appendLead(lead);

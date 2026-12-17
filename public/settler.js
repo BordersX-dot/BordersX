@@ -416,6 +416,7 @@
           method: "POST",
           body: JSON.stringify({
             event: cfg.event,
+            source: window.BordersX?.source || "",
             email: input.value.trim(),
             consentToShare: consent ? consent.checked : false,
             nationality: extra.nationality || profile?.nationality || "",
@@ -692,6 +693,7 @@
         method: "POST",
         body: JSON.stringify({
           email: document.getElementById("save-email").value.trim(),
+          source: window.BordersX?.source || "",
           country: current.key,
           visaType: COUNTRIES[current.key].tagline,
           completedCount: current.steps.filter((s) => done.has(s.id)).length,
@@ -917,6 +919,7 @@
       keepalive: true,
       body: JSON.stringify({
         event: previous ? "profile_updated" : "profile_created",
+        source: window.BordersX?.source || "",
         email: profile.email,
         nationality: profile.nationality,
         country: profile.destination,

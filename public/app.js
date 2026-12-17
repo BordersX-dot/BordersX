@@ -160,7 +160,19 @@
   });
 
   // Lets settler.js switch screens without owning the screen list.
-  window.BordersX = { showScreen };
+  // Which link brought this visitor here (?src=twitter, ?src=ig-reel1 ...).
+  // Held in memory only, nothing is stored on the visitor's device.
+  const source = (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      const raw = (q.get("src") || q.get("utm_source") || "").toLowerCase();
+      return raw.replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    } catch {
+      return "";
+    }
+  })();
+
+  window.BordersX = { showScreen, source };
 
   const quizForm = document.getElementById("quiz-form");
   const questions = Array.from(document.querySelectorAll(".q"));
@@ -236,7 +248,7 @@
   }
 
   document.getElementById("btn-start").addEventListener("click", () => {
-    window.location.href = "/?quiz=1";
+    window.location.href = "/?quiz=1" + (source ? "&src=" + source : "");
   });
 
   quizForm.addEventListener("change", (e) => {
@@ -343,10 +355,10 @@
     window.Settler.start({ stage: "prepare" });
   });
   document.getElementById("btn-start-2").addEventListener("click", () => {
-    window.location.href = "/?quiz=1";
+    window.location.href = "/?quiz=1" + (source ? "&src=" + source : "");
   });
   document.getElementById("hs-qualify").addEventListener("click", () => {
-    window.location.href = "/?quiz=1";
+    window.location.href = "/?quiz=1" + (source ? "&src=" + source : "");
   });
   document.getElementById("hs-prepare").addEventListener("click", () => {
     window.Settler.start({ stage: "prepare" });
@@ -410,6 +422,7 @@
 
     const payload = {
       email: state.email,
+      source: window.BordersX.source || undefined,
       nationality: state.answers.nationality,
       nationalityOther: state.answers.nationalityOther || undefined,
       incomeType: state.answers.incomeType,
